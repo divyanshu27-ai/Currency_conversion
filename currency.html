@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Currency Converter</title>
+</head>
+<body>
+
+  <h2>Currency Converter</h2>
+
+  <input type="text" id="amount" placeholder="Enter amount in INR">
+  <br><br>
+
+  <button onclick="convert(0.0108, 'US Dollars')">USD</button>
+  <button onclick="convert(1.73, 'Japanese Yen')">JPY</button>
+  <button onclick="convert(0.0083, 'British Pounds')">GBP</button>
+
+  <p id="msg"></p>
+
+  <script>
+    function convert(rate, name) {
+      var input = document.getElementById("amount").value.trim();
+      var msg = document.getElementById("msg");
+      var amount = Number(input);
+
+      if (input === "" || !Number.isFinite(amount) || amount < 0) {
+        msg.innerHTML = "Error: Please enter a valid amount";
+        return;
+      }
+
+      msg.innerHTML = amount + " INR = " + (amount * rate).toFixed(2) + " " + name;
+    }
+  </script>
+
+</body>
+</html>
